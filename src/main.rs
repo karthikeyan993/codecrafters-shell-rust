@@ -1,5 +1,6 @@
 #[allow(unused_imports)]
 use std::io::{self, Write};
+use std::process;
 
 fn main() {
     loop {
@@ -7,6 +8,9 @@ fn main() {
         print!("$ ");
         io::stdout().flush().unwrap();
         io::stdin().read_line(&mut input).unwrap();
-        println!("{}: command not found", input.trim());
+        match input.trim() {
+            "exit" => process::exit(0),
+            _ => println!("{}: command not found", input.trim()),
+        }
     }
 }
