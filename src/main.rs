@@ -9,6 +9,7 @@ fn print_echo(input: &str) {
 fn main() {
     loop {
         let mut input = String::new();
+        let commands = ["exit", "echo", "type"];
         print!("$ ");
         io::stdout().flush().unwrap();
         io::stdin().read_line(&mut input).unwrap();
@@ -16,6 +17,13 @@ fn main() {
         match words[0] {
             "exit" => process::exit(0),
             "echo" => println!("{}", words[1..].join(" ")),
+            "type" => {
+                if commands.contains(&words[1]) {
+                    println!("{} is a shell builtin", words[1]);
+                } else {
+                    println!("{}: not found", words[1]);
+                }
+            }
             _ => println!("{}: command not found", input.trim()),
         }
     }
